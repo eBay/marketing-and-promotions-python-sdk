@@ -26,9 +26,9 @@ class ErrorParameterV3(AdditionalDataHolder, Parsable):
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
-    # Name of the entity that threw the error.
+    # This is the name of the parameter/field for which the error was thrown.
     name: Optional[str] = None
-    # The value that was set for the element specified in the <b>name</b> field.
+    # This is the value of the parameter/field for which the error was thrown.
     value: Optional[str] = None
     
     @staticmethod

@@ -277,9 +277,18 @@ if TYPE_CHECKING:
     from ...generated_kiota.marketing.models.keyword_paged_collection_response import (
         KeywordPagedCollectionResponse,
     )
+    from ...generated_kiota.marketing.models.marketplace_id_enum import (
+        MarketplaceIdEnum,
+    )
     from ...generated_kiota.marketing.models.negative_keyword import NegativeKeyword
     from ...generated_kiota.marketing.models.negative_keyword_paged_collection_response import (
         NegativeKeywordPagedCollectionResponse,
+    )
+    from ...generated_kiota.marketing.models.promotion_sign_up_request import (
+        PromotionSignUpRequest,
+    )
+    from ...generated_kiota.marketing.models.promotion_sign_up_response import (
+        PromotionSignUpResponse,
     )
     from ...generated_kiota.marketing.models.promotions_paged_collection import (
         PromotionsPagedCollection,
@@ -292,6 +301,9 @@ if TYPE_CHECKING:
     from ...generated_kiota.marketing.models.report_task import ReportTask
     from ...generated_kiota.marketing.models.report_task_paged_collection import (
         ReportTaskPagedCollection,
+    )
+    from ...generated_kiota.marketing.models.seller_promotional_offers_response import (
+        SellerPromotionalOffersResponse,
     )
     from ...generated_kiota.marketing.models.suggest_budget_response import (
         SuggestBudgetResponse,
@@ -722,7 +734,7 @@ class MarketingClient(KiotaRestClient):
         limit: Optional[str] = None,
         offset: Optional[str] = None,
         start_date_range: Optional[str] = None,
-        marketplace_id: Optional[str] = None,
+        marketplace_id: Optional["MarketplaceIdEnum"] = None,
         access_token: Optional[str] = None,
         request_options: Optional[RequestOptions] = None,
     ) -> Optional["CampaignPagedCollectionResponse"]:
@@ -1582,5 +1594,44 @@ class MarketingClient(KiotaRestClient):
         return await self._run(
             access_token,
             lambda: self._kiota.ad_campaign.by_campaign_id(campaign_id).bulk_upsert_video_ads_preferences.put(body, request_configuration=config),
+        )
+
+    async def get_seller_promotional_offers(
+        self,
+        *,
+        x_ebay_c_marketplace_id: Optional[str] = None,
+        accept_language: Optional[str] = None,
+        access_token: Optional[str] = None,
+        request_options: Optional[RequestOptions] = None,
+    ) -> Optional["SellerPromotionalOffersResponse"]:
+        extra_headers: dict[str, str] = {}
+        if x_ebay_c_marketplace_id is not None:
+            extra_headers["X-EBAY-C-MARKETPLACE-ID"] = x_ebay_c_marketplace_id
+        if accept_language is not None:
+            extra_headers["Accept-Language"] = accept_language
+        config = self._request_configuration(request_options, extra_headers=extra_headers)
+        return await self._run(
+            access_token,
+            lambda: self._kiota.seller_promotional_offers.get(request_configuration=config),
+        )
+
+    async def activate_promotion(
+        self,
+        body: "PromotionSignUpRequest",
+        *,
+        x_ebay_c_marketplace_id: Optional[str] = None,
+        accept_language: Optional[str] = None,
+        access_token: Optional[str] = None,
+        request_options: Optional[RequestOptions] = None,
+    ) -> Optional["PromotionSignUpResponse"]:
+        extra_headers: dict[str, str] = {}
+        if x_ebay_c_marketplace_id is not None:
+            extra_headers["X-EBAY-C-MARKETPLACE-ID"] = x_ebay_c_marketplace_id
+        if accept_language is not None:
+            extra_headers["Accept-Language"] = accept_language
+        config = self._request_configuration(request_options, extra_headers=extra_headers)
+        return await self._run(
+            access_token,
+            lambda: self._kiota.seller_promotional_offers.activate_promotion.post(body, request_configuration=config),
         )
 

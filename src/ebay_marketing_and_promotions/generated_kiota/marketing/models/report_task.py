@@ -64,7 +64,7 @@ class ReportTask(AdditionalDataHolder, Parsable):
     report_href: Optional[str] = None
     # A unique eBay-assigned ID for the report.
     report_id: Optional[str] = None
-    # An eBay-assigned name for the report that's created by the <b>createReportTask</b> call. This name is unique for the seller.
+    # An eBay-assigned name for the report that's created by the <b>createReportTask</b> method. This name is unique for the seller.
     report_name: Optional[str] = None
     # The date the report task completed the report generation.  <br><br><b>Format (UTC): </b> yyyy-MM-ddThh:mm:ss.sssZ
     report_task_completion_date: Optional[str] = None

@@ -25,7 +25,7 @@ if TYPE_CHECKING:
 @dataclass
 class ErrorDetailV3(APIError, AdditionalDataHolder, Parsable):
     """
-    This type defines the fields returned in an error condition.
+    The errors or warnings object type.
     """
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)

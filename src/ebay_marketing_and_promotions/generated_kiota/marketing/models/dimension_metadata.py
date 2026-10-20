@@ -34,7 +34,7 @@ class DimensionMetadata(AdditionalDataHolder, Parsable):
     data_type: Optional[DataTypeEnum] = None
     # The name of the dimension used to create the report.
     dimension_key: Optional[str] = None
-    # An list of annotation keys associated with the specified dimension of the report.
+    # A list of annotation keys associated with the specified dimension of the report.
     dimension_key_annotations: Optional[list[DimensionKeyAnnotation]] = None
     
     @staticmethod
