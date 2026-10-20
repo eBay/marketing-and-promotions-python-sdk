@@ -15,10 +15,12 @@
 from enum import Enum
 
 class MarketplaceIdEnum(str, Enum):
-    EBAY_AT = "EBAY_AT",
-    EBAY_AU = "EBAY_AU",
-    EBAY_BE = "EBAY_BE",
+    EBAY_US = "EBAY_US",
     EBAY_CA = "EBAY_CA",
+    EBAY_GB = "EBAY_GB",
+    EBAY_AU = "EBAY_AU",
+    EBAY_AT = "EBAY_AT",
+    EBAY_BE = "EBAY_BE",
     EBAY_CH = "EBAY_CH",
     EBAY_CN = "EBAY_CN",
     EBAY_CZ = "EBAY_CZ",
@@ -27,7 +29,6 @@ class MarketplaceIdEnum(str, Enum):
     EBAY_ES = "EBAY_ES",
     EBAY_FI = "EBAY_FI",
     EBAY_FR = "EBAY_FR",
-    EBAY_GB = "EBAY_GB",
     EBAY_GR = "EBAY_GR",
     EBAY_HK = "EBAY_HK",
     EBAY_HU = "EBAY_HU",
@@ -51,7 +52,6 @@ class MarketplaceIdEnum(str, Enum):
     EBAY_SG = "EBAY_SG",
     EBAY_TH = "EBAY_TH",
     EBAY_TW = "EBAY_TW",
-    EBAY_US = "EBAY_US",
     EBAY_VN = "EBAY_VN",
     EBAY_ZA = "EBAY_ZA",
     EBAY_HALF_US = "EBAY_HALF_US",

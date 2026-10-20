@@ -42,6 +42,7 @@ if TYPE_CHECKING:
     from .promotion.promotion_request_builder import PromotionRequestBuilder
     from .promotion_report.promotion_report_request_builder import Promotion_reportRequestBuilder
     from .promotion_summary_report.promotion_summary_report_request_builder import Promotion_summary_reportRequestBuilder
+    from .seller_promotional_offers.seller_promotional_offers_request_builder import Seller_promotional_offersRequestBuilder
 
 class MarketingApiClient(BaseRequestBuilder):
     """
@@ -183,5 +184,14 @@ class MarketingApiClient(BaseRequestBuilder):
         from .promotion_summary_report.promotion_summary_report_request_builder import Promotion_summary_reportRequestBuilder
 
         return Promotion_summary_reportRequestBuilder(self.request_adapter, self.path_parameters)
+    
+    @property
+    def seller_promotional_offers(self) -> Seller_promotional_offersRequestBuilder:
+        """
+        Seller promotional offers
+        """
+        from .seller_promotional_offers.seller_promotional_offers_request_builder import Seller_promotional_offersRequestBuilder
+
+        return Seller_promotional_offersRequestBuilder(self.request_adapter, self.path_parameters)
     
 

@@ -31,6 +31,7 @@ if TYPE_CHECKING:
     from ..models.campaign_paged_collection_response import CampaignPagedCollectionResponse
     from ..models.create_campaign_request import CreateCampaignRequest
     from ..models.error_detail_v3 import ErrorDetailV3
+    from ..models.marketplace_id_enum import MarketplaceIdEnum
     from .ad_campaign_post_response import Ad_campaignPostResponse
     from .find_campaign_by_ad_reference.find_campaign_by_ad_reference_request_builder import Find_campaign_by_ad_referenceRequestBuilder
     from .get_campaign_by_name.get_campaign_by_name_request_builder import Get_campaign_by_nameRequestBuilder
@@ -215,7 +216,7 @@ class Ad_campaignRequestBuilder(BaseRequestBuilder):
         limit: Optional[str] = None
 
         # This parameter specifies the eBay marketplace ID of the site for which you want to retrieve campaigns.<br><br>See <a href="/develop/api/sell/request_headers#marketplace-id-values" target="_blank">Marketplace ID values</a> for supported Marketplace ID values.
-        marketplace_id: Optional[str] = None
+        marketplace_id: Optional[MarketplaceIdEnum] = None
 
         # This query parameter specifies the number of campaigns to skip in the result set before returning the first report in the paginated response.<br><br>Combine <b>offset</b> with the <b>limit</b> query parameter to control the items returned in the response. For example, if you supply an <b>offset</b> of <code>0</code> and a <b>limit</b> of <code>10</code>, the first page of the response contains the first 10 items from the complete list of items retrieved by the call. If <b>offset</b> is <code>10</code> and <b>limit</b> is <code>20</code>, the first page of the response contains items 11-30 from the complete result set.<br><br> <b>Default:</b> 0
         offset: Optional[str] = None

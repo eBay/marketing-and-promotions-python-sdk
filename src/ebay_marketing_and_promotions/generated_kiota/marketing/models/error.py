@@ -32,7 +32,7 @@ class Error(APIError, AdditionalDataHolder, Parsable):
 
     # Identifies the type of error.
     category: Optional[str] = None
-    # Name for the primary system where the error occurred. This is relevant for application errors.
+    # Name for the primary system where the error occurred.
     domain: Optional[str] = None
     # A unique number to identify the error.
     error_id: Optional[int] = None
@@ -44,9 +44,9 @@ class Error(APIError, AdditionalDataHolder, Parsable):
     message: Optional[str] = None
     # An array of request elements most closely associated to the error.
     output_ref_ids: Optional[list[str]] = None
-    # An array of name/value pairs that describe details the error condition. These are useful when multiple errors are returned.
+    # An array of name/value pairs that describe details the error condition.
     parameters: Optional[list[ErrorParameter]] = None
-    # Further helps indicate which subsystem the error is coming from. System subcategories include: Initialization, Serialization, Security, Monitoring, Rate Limiting, etc.
+    # Further helps indicate which subsystem the error is coming from.
     subdomain: Optional[str] = None
     
     @staticmethod
