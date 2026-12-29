@@ -9,10 +9,10 @@ Python client for eBay marketing campaigns and recommendations.
 
 ## Installation
 
-From a checkout of this repository:
+Install from [PyPI](https://pypi.org/project/ebay-marketing-and-promotions-python-sdk/):
 
 ```bash
-python -m pip install .
+pip install ebay-marketing-and-promotions-python-sdk
 ```
 
 ## Usage
